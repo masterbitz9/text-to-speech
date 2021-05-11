@@ -1,5 +1,6 @@
 
 {
+    "model_name": "resnet",
     "run_name": "speaker_encoder",
     "run_description": "train speaker encoder with VCTK",
     "audio":{
@@ -41,7 +42,7 @@
     "steps_plot_stats": 10, // number of steps to plot embeddings.
 
     // Speakers config
-    "num_speakers_in_batch": 2, // Batch size for training.
+    "num_speakers_in_batch": 128, // Batch size for training.
     "num_utters_per_speaker": 2,  //
     "skip_speakers": true, // skip speakers with samples less than "num_utters_per_speaker"
 
@@ -91,10 +92,7 @@
     },
     "model": {
         "input_dim": 80,
-        "proj_dim": 512,
-        "lstm_dim": 768,
-        "num_lstm_layers": 3,
-        "use_lstm_with_projection": true
+        "proj_dim": 512
     },
     "storage": {
         "sample_from_storage_p": 0.66,  // the probability with which we'll sample from the DataSet in-memory storage
