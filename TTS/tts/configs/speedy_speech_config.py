@@ -119,6 +119,7 @@ class SpeedySpeechConfig(BaseTTSConfig):
         hidden_channels=128,
         num_speakers=0,
         positional_encoding=True,
+        detach_duration_predictor=True
     )
 
     # multi-speaker settings
@@ -128,7 +129,7 @@ class SpeedySpeechConfig(BaseTTSConfig):
     d_vector_dim: int = 0
 
     # optimizer parameters
-    optimizer: str = "RAdam"
+    optimizer: str = "Adam"
     optimizer_params: dict = field(default_factory=lambda: {"betas": [0.9, 0.998], "weight_decay": 1e-6})
     lr_scheduler: str = "NoamLR"
     lr_scheduler_params: dict = field(default_factory=lambda: {"warmup_steps": 4000})
@@ -138,7 +139,7 @@ class SpeedySpeechConfig(BaseTTSConfig):
     # loss params
     spec_loss_type: str = "l1"
     duration_loss_type: str = "huber"
-    use_ssim_loss: bool = True
+    use_ssim_loss: bool = False
     ssim_loss_alpha: float = 1.0
     dur_loss_alpha: float = 1.0
     spec_loss_alpha: float = 1.0
