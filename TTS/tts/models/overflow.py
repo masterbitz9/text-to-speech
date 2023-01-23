@@ -111,9 +111,6 @@ class Overflow(BaseTTS):
         self.register_buffer("mean", torch.tensor(0))
         self.register_buffer("std", torch.tensor(1))
 
-        # self.mean = nn.Parameter(torch.zeros(1), requires_grad=False)
-        # self.std = nn.Parameter(torch.ones(1), requires_grad=False)
-
     def update_mean_std(self, statistics_dict: Dict):
         self.mean.data = torch.tensor(statistics_dict["mean"])
         self.std.data = torch.tensor(statistics_dict["std"])
