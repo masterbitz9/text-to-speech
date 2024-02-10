@@ -87,7 +87,6 @@ celerybeat-schedule
 *.sage.py
 
 # Environments
-.env
 .venv
 env/
 venv/
@@ -141,7 +140,6 @@ trainer_*_log.txt
 tests/outputs/*
 tests/train_outputs/*
 TODO.txt
-.vscode/*
 data/*
 notebooks/data/*
 TTS/tts/utils/monotonic_align/core.c
@@ -170,3 +168,5 @@ depot/*
 coqui_recipes/*
 local_scripts/*
 coqui_demos/*
+config.bat
+node_modules
